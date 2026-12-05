@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="Play pool aiming drills in your browser or track shots at a real table." />
+        <meta name="author" content="Andrius Krisciunas" />
+        <title>Practice | Straight Line Pool</title>
+        <link rel="icon" type="image/png" href="assets/eight-ball.png" />
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <link href="css/styles.css" rel="stylesheet" />
+        <link href="css/pool.css" rel="stylesheet" />
+    </head>
+    <body class="d-flex flex-column">
+        <main class="flex-shrink-0">
+            <a class="skip-link" href="#main-content">Skip to content</a>
+            <nav class="navbar site-nav" aria-label="Main navigation">
+                <div class="container site-container">
+                    <a class="navbar-brand brand" href="index.html"><span class="brand-ball" aria-hidden="true">8</span> Straight Line Pool</a>
+                    <ul class="navbar-nav site-links">
+                        <li class="nav-item"><a class="nav-link" href="index.html">The Aim</a></li>
+                        <li class="nav-item"><a class="nav-link" href="practice.html" aria-current="page">Practice</a></li>
+                    </ul>
+                </div>
+            </nav>
+            <div id="main-content" tabindex="-1">
+            <header class="practice-hero">
+                <div class="container site-container">
+                    <a class="action-link back-link" href="index.html"><span class="icon icon-back" aria-hidden="true"></span> Back to aiming</a>
+                    <div class="row"><div class="col-lg-8">
+                        <h1>Practice your aim.</h1>
+                        <p class="intro">Take shots in the browser or use the drills below at a real table.</p>
+                    </div></div>
+                </div>
+            </header>
+            <section class="sim-section" aria-labelledby="sim-title">
+                <div class="container site-container">
+                    <div class="sim-panel">
+                        <div class="sim-header">
+                            <h2 id="sim-title">Play a practice shot</h2>
+                            <a class="action-link" href="#real-table">Drills for a real table <span class="icon icon-down" aria-hidden="true"></span></a>
+                        </div>
+                        <div class="row g-4 align-items-start">
+                            <div class="col-lg-8">
+                                <p id="sim-instructions">Click or tap the felt to aim, or use the aim slider. Pocket the yellow ball in the marked corner.</p>
+                                <canvas id="sim-table" width="600" height="320" role="img" aria-label="Practice table with a white cue ball, a yellow object ball, and a marked target pocket in the top-right corner." aria-describedby="sim-instructions"></canvas>
+                                <p class="sim-note">The simulator models rolling, collisions and cushions. It uses center-ball hits with no spin.</p>
+                                <p class="sim-status" id="sim-result" role="status">Ready to shoot.</p>
+                            </div>
+                            <div class="col-lg-4 sim-controls">
+                                <label for="sim-layout">Shot setup</label>
+                                <select id="sim-layout">
+                                    <option value="0">Straight-in warm-up</option>
+                                    <option value="30">Medium cut (30°)</option>
+                                    <option value="14">Cut ladder (14°)</option>
+                                    <option value="35">Cut ladder (35°)</option>
+                                    <option value="57">Cut ladder (57°)</option>
+                                </select>
+                                <div class="sim-range">
+                                    <label for="sim-aim">Aim offset</label>
+                                    <output id="sim-aim-value" for="sim-aim">0.0°</output>
+                                    <input id="sim-aim" type="range" min="-35" max="35" step="0.1" value="0">
+                                </div>
+                                <div class="sim-range">
+                                    <label for="sim-power">Shot power</label>
+                                    <output id="sim-power-value" for="sim-power">65%</output>
+                                    <input id="sim-power" type="range" min="10" max="100" step="1" value="65">
+                                </div>
+                                <label class="sim-hint"><input id="sim-hint" type="checkbox"> Show ghost-ball hint</label>
+                                <div class="sim-actions">
+                                    <button id="sim-shoot" class="btn action-primary" type="button">Shoot</button>
+                                    <button id="sim-next" class="btn action-secondary" type="button" disabled>Next shot</button>
+                                </div>
+                                <p class="score"><strong id="sim-score">0 / 0</strong> made in this setup</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="drills-section" id="real-table" aria-labelledby="drills-title">
+                <div class="container site-container">
+                    <div class="real-table-intro">
+                        <h2 id="drills-title">Drills for a real table</h2>
+                        <p>Set up the balls as shown, take the shot, then use Made or Missed to record the result.</p>
+                    </div>
+                    <article class="row gx-lg-5 align-items-center drill" data-drill="straight">
+                        <div class="col-md-6">
+                            <canvas class="drill-table" width="600" height="320" data-layout="straight" role="img" aria-label="Cue ball and object ball aligned with the top-right corner pocket."></canvas>
+                        </div>
+                        <div class="col-md-6 drill-copy">
+                            <h2>Straight-in warm-up</h2>
+                            <p>Set both balls on a line to the corner pocket, about two diamonds apart. Shoot softly through the center of the cue ball. Repeat from the same spot.</p>
+                            <p class="drill-goal">Aim for 8 makes out of 10.</p>
+                            <p class="score" aria-live="polite"><strong data-score>0 / 0</strong> made</p>
+                            <div class="drill-controls" role="group" aria-label="Straight-in warm-up score">
+                                <button class="btn action-primary" type="button" data-action="made">Made</button>
+                                <button class="btn action-secondary" type="button" data-action="missed">Missed</button>
+                                <button class="btn reset" type="button" data-action="reset" disabled>Reset</button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="row gx-lg-5 align-items-center drill" data-drill="cut">
+                        <div class="col-md-6 order-md-last">
+                            <canvas class="drill-table" width="600" height="320" data-layout="cut" role="img" aria-label="Cue ball offset from the line from the object ball to the top-right corner pocket."></canvas>
+                        </div>
+                        <div class="col-md-6 drill-copy">
+                            <h2>Repeat a medium cut</h2>
+                            <p>Keep the object ball near the same corner. Place the cue ball off the pocket line so the shot has about a 30° cut. Reset both balls after each attempt.</p>
+                            <p class="drill-goal">Aim for 6 makes out of 10.</p>
+                            <p class="score" aria-live="polite"><strong data-score>0 / 0</strong> made</p>
+                            <div class="drill-controls" role="group" aria-label="Repeat a medium cut score">
+                                <button class="btn action-primary" type="button" data-action="made">Made</button>
+                                <button class="btn action-secondary" type="button" data-action="missed">Missed</button>
+                                <button class="btn reset" type="button" data-action="reset" disabled>Reset</button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="row gx-lg-5 align-items-center drill" data-drill="ladder">
+                        <div class="col-md-6">
+                            <canvas class="drill-table" width="600" height="320" data-layout="ladder" role="img" aria-label="Three marked cue-ball starting spots create progressively thinner cuts to the same corner pocket."></canvas>
+                        </div>
+                        <div class="col-md-6 drill-copy">
+                            <h2>Cut-angle ladder</h2>
+                            <p>Leave the object ball in place. Move the cue ball through the three starting spots shown, from shallow to thin. Cycle through the spots as you shoot.</p>
+                            <p class="drill-goal">Try 10 shots total and note which start gives you the most trouble.</p>
+                            <p class="score" aria-live="polite"><strong data-score>0 / 0</strong> made</p>
+                            <div class="drill-controls" role="group" aria-label="Cut-angle ladder score">
+                                <button class="btn action-primary" type="button" data-action="made">Made</button>
+                                <button class="btn action-secondary" type="button" data-action="missed">Missed</button>
+                                <button class="btn reset" type="button" data-action="reset" disabled>Reset</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+            </div>
+        </main>
+        <footer class="footer site-footer">
+            <div class="container site-container">
+                <div class="row align-items-center gy-3">
+                    <div class="col">Straight Line Pool <span class="footer-author">by Andrius Krisciunas</span></div>
+                    <div class="col-auto footer-links"><a href="https://github.com/andrinode">GitHub <span class="icon icon-up" aria-hidden="true"></span></a><a href="https://startbootstrap.com/template/modern-business">Template credit <span class="icon icon-up" aria-hidden="true"></span></a></div>
+                </div>
+            </div>
+        </footer>
+        <script src="scripts/table.js" defer></script>
+        <script src="scripts/practice.js" defer></script>
+        <script src="scripts/simulator.js" defer></script>
+    </body>
+</html>

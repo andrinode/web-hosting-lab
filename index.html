@@ -1,13 +1,87 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Web Hosting Lab</title>
-</head>
-<body>
-  <h1>Andrius Krisciunas</h1>
-  <p>TalTech domain registration and web hosting lab.</p>
-  <p>This page is hosted on GitHub Pages.</p>
-</body>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="Learn ghost-ball aiming for pool with an interactive cut-shot diagram." />
+        <meta name="author" content="Andrius Krisciunas" />
+        <title>The Aim | Straight Line Pool</title>
+        <link rel="icon" type="image/png" href="assets/eight-ball.png" />
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <link href="css/styles.css" rel="stylesheet" />
+        <link href="css/pool.css" rel="stylesheet" />
+    </head>
+    <body class="d-flex flex-column h-100">
+        <main class="flex-shrink-0">
+            <a class="skip-link" href="#main-content">Skip to content</a>
+            <nav class="navbar site-nav" aria-label="Main navigation">
+                <div class="container site-container">
+                    <a class="navbar-brand brand" href="index.html"><span class="brand-ball" aria-hidden="true">8</span> Straight Line Pool</a>
+                    <ul class="navbar-nav site-links">
+                        <li class="nav-item"><a class="nav-link" href="index.html" aria-current="page">The Aim</a></li>
+                        <li class="nav-item"><a class="nav-link" href="practice.html">Practice</a></li>
+                    </ul>
+                </div>
+            </nav>
+            <div id="main-content" tabindex="-1">
+            <header class="aim-hero">
+                <div class="container site-container">
+                    <div class="row gx-lg-5 hero-row">
+                        <div class="col-lg-5 hero-copy">
+                            <p class="eyebrow">The beginner’s pool guide</p>
+                            <h1>Find the<br> <em>right line.</em></h1>
+                            <p class="intro">See where the cue ball needs to go to send the object ball into the pocket.</p>
+                            <div class="hero-actions">
+                                <a class="btn action-primary" href="#method">Learn the method <span class="icon icon-down" aria-hidden="true"></span></a>
+                                <a class="action-link" href="practice.html">Practice drills <span class="icon icon-up" aria-hidden="true"></span></a>
+                            </div>
+                        </div>
+                        <section class="col-lg-7" aria-labelledby="visualizer-title">
+                            <div class="visualizer">
+                                <div class="visualizer-heading">
+                                    <h2 id="visualizer-title">Cut shot visualizer</h2>
+                                    <button class="btn replay" id="replay" type="button" aria-label="Play shot animation"><span class="icon-play" aria-hidden="true"></span> Play shot</button>
+                                </div>
+                                <canvas width="600" height="320" id="aim-table" role="img" aria-label="Pool table with a cue ball, ghost ball, object ball and paths to the corner pocket." aria-describedby="aim-description"></canvas>
+                                <div class="diagram-legend" aria-hidden="true">
+                                    <span><i class="cue-key"></i>Cue ball</span><span><i class="object-key"></i>Object ball</span><span><i class="ghost-key"></i>Ghost ball</span>
+                                </div>
+                                <div class="slider-controls">
+                                    <label for="cut-angle">Cut angle</label>
+                                    <output id="angle-value" for="cut-angle">30°</output>
+                                    <input id="cut-angle" type="range" min="0" max="60" step="1" value="30" aria-valuetext="30 degrees">
+                                    <div class="range-labels" aria-hidden="true"><span>0° straight</span><span>60° thin cut</span></div>
+                                </div>
+                                <p id="aim-description" class="visually-hidden">The yellow line shows the object ball’s path to the top-right pocket. The dashed white line shows the cue ball’s path to the ghost-ball center.</p>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </header>
+            <section class="method-section" id="method" aria-labelledby="method-title">
+                <div class="container site-container">
+                    <p class="eyebrow">Ghost-ball aiming</p>
+                    <h2 id="method-title">Three steps to aim a cut shot</h2>
+                    <ol class="row g-3 list-unstyled method-grid">
+                        <li class="col-md-4"><div class="method-card"><span class="method-number" aria-hidden="true">01</span><h3>Pick the pocket</h3><p>Picture a straight line from the center of the object ball to the pocket opening.</p></div></li>
+                        <li class="col-md-4"><div class="method-card"><span class="method-number" aria-hidden="true">02</span><h3>Place the ghost ball</h3><p>Imagine a ball touching the object ball on the side opposite the pocket. Its center sits one ball diameter back along that line.</p></div></li>
+                        <li class="col-md-4"><div class="method-card"><span class="method-number" aria-hidden="true">03</span><h3>Aim through the center</h3><p>Line up the center of the cue ball with the center of the ghost ball. Start with a smooth, center-ball stroke.</p></div></li>
+                    </ol>
+                    <p class="geometry-note">The diagram shows ideal geometry. In play, ball-to-ball friction can push the object ball slightly off that line.</p>
+                    <a class="action-link" href="practice.html">Take it to the table <span class="icon icon-up" aria-hidden="true"></span></a>
+                </div>
+            </section>
+            </div>
+        </main>
+        <footer class="footer site-footer">
+            <div class="container site-container">
+                <div class="row align-items-center gy-3">
+                    <div class="col">Straight Line Pool <span class="footer-author">by Andrius Krisciunas</span></div>
+                    <div class="col-auto footer-links"><a href="https://github.com/andrinode">GitHub <span class="icon icon-up" aria-hidden="true"></span></a><a href="https://startbootstrap.com/template/modern-business">Template credit <span class="icon icon-up" aria-hidden="true"></span></a></div>
+                </div>
+            </div>
+        </footer>
+        <script src="scripts/table.js" defer></script>
+        <script src="scripts/aim.js" defer></script>
+    </body>
 </html>
